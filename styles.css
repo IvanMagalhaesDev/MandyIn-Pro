@@ -1,0 +1,109 @@
+:root {
+    --font: "Inter", system-ui, -apple-system, sans-serif;
+    --bg: #eef0f3;
+    --panel: #dedfe2;
+    --card: #ffffff;
+    --text: #111827;
+    --muted: #6b7280;
+    --accent-purple: #6f2cff;
+    --accent-green: #31c24b;
+    --accent-blue: #4da3ff;
+    --radius-xxl: 34px;
+    --t: 200ms;
+}
+
+[data-theme="dark"] {
+    --bg: #0f1116;
+    --panel: #151923;
+    --card: #101522;
+    --text: #e8edf5;
+    --muted: rgba(232, 237, 245, .68);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--text); overflow: hidden; }
+
+.app { height: 100vh; display: grid; grid-template-columns: 350px 1fr; }
+
+/* SIDEBAR */
+.sidebar { 
+    background: var(--panel); 
+    padding: 30px; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px; 
+    overflow-y: auto;
+    border-right: 1px solid rgba(0,0,0,0.05);
+}
+
+.brand { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.brand__name { font-weight: 800; font-size: 22px; }
+.brand__badge { background: #0b65ff; color: #fff; padding: 2px 8px; border-radius: 6px; font-weight: 800; font-size: 11px; }
+
+.avatarWrap { width: 110px; height: 110px; border-radius: 50%; border: 4px solid var(--accent-purple); overflow: hidden; flex-shrink: 0; }
+.avatar { width: 100%; height: 100%; object-fit: cover; }
+
+.profileName { font-size: 22px; font-weight: 800; margin: 0; }
+.counts { font-size: 13px; color: var(--muted); margin: 5px 0; }
+
+.colorDots { display: flex; gap: 10px; margin: 10px 0; }
+.dot { width: 16px; height: 16px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; }
+.dot--purple { background: var(--accent-purple); }
+.dot--green { background: var(--accent-green); }
+.dot--blue { background: var(--accent-blue); }
+
+.metaBlock { line-height: 1.4; }
+.metaRole { font-weight: 700; font-size: 14px; margin-bottom: 5px; }
+.metaBio { font-size: 12px; opacity: 0.8; }
+.metaLocation { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 5px; }
+
+.section { background: rgba(255,255,255,0.2); padding: 15px; border-radius: 18px; margin-top: 5px; }
+.sectionTitle { font-size: 10px; text-transform: uppercase; font-weight: 800; margin-bottom: 5px; opacity: 0.6; }
+.sectionText { font-size: 12px; margin: 0; }
+
+/* MAIN CONTENT */
+.main { padding: 30px; display: flex; flex-direction: column; }
+.topbar { display: flex; justify-content: flex-end; margin-bottom: 25px; }
+
+/* THEME SWITCH */
+.themeSwitch {
+    width: 60px; height: 32px; border-radius: 20px; border: none;
+    background: #ccc; cursor: pointer; position: relative;
+    display: flex; align-items: center; padding: 0 6px;
+}
+[data-theme="dark"] .themeSwitch { background: #333; }
+.themeSwitch__icons { width: 100%; display: flex; justify-content: space-between; color: white; }
+.themeSwitch__thumb {
+    position: absolute; left: 4px; width: 24px; height: 24px;
+    background: white; border-radius: 50%; transition: transform 0.3s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+[data-theme="dark"] .themeSwitch__thumb { transform: translateX(28px); }
+
+/* GRID 5 COLUNAS */
+.gridWrap { flex: 1; overflow-y: auto; }
+.profilesGrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; }
+
+.profileCard { cursor: pointer; border-radius: var(--radius-xxl); transition: transform var(--t); }
+.profileCard:hover { transform: translateY(-5px); }
+.cardStroke { padding: 4px; border-radius: var(--radius-xxl); height: 100%; }
+.cardInner { height: 340px; border-radius: calc(var(--radius-xxl) - 4px); position: relative; overflow: hidden; background: #000; }
+.cardImg { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; }
+
+.cardOverlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 20px 15px 55px 15px; /* Espaço para o botão */
+    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+    color: white; pointer-events: none;
+}
+.cardName { font-weight: 800; font-size: 15px; }
+.cardRole { font-size: 10px; opacity: 0.7; margin-bottom: 5px; }
+.cardSkills { font-size: 9px; font-weight: 700; color: #fff; }
+
+.followBtn {
+    position: absolute; bottom: 12px; right: 12px;
+    padding: 6px 12px; border-radius: 20px; border: none;
+    background: #0b65ff; color: white; font-size: 10px; font-weight: 800;
+    cursor: pointer; z-index: 5;
+}
+.followBtn.is-following { background: #444; }
